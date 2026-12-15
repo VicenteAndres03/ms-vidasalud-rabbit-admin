@@ -14,10 +14,6 @@ import org.springframework.amqp.core.QueueInformation;
 import org.springframework.amqp.rabbit.core.RabbitAdmin;
 import org.springframework.stereotype.Service;
 
-/**
- * Toda la administración de RabbitMQ pasa por aquí. El controller solo llama
- * a estos métodos y no conoce los detalles de RabbitAdmin.
- */
 @Service
 public class RabbitAdminService {
 
@@ -30,8 +26,6 @@ public class RabbitAdminService {
         this.rabbitAdmin = rabbitAdmin;
         this.props = props;
     }
-
-    // ---------- colas ----------
 
     public ColaInfoResponse crearCola(String nombre, boolean durable, boolean conDlq) {
         QueueBuilder builder = durable ? QueueBuilder.durable(nombre) : QueueBuilder.nonDurable(nombre);
@@ -63,12 +57,10 @@ public class RabbitAdminService {
     }
 
     public void eliminarCola(String nombre) {
-        infoCola(nombre); // 404 si no existe
+        infoCola(nombre);
         rabbitAdmin.deleteQueue(nombre);
         log.info("Cola eliminada: {}", nombre);
     }
-
-    // ---------- exchanges ----------
 
     public void crearExchange(String nombre, String tipo, boolean durable) {
         ExchangeBuilder builder = switch (tipo) {
@@ -86,8 +78,6 @@ public class RabbitAdminService {
         rabbitAdmin.deleteExchange(nombre);
         log.info("Exchange eliminado: {}", nombre);
     }
-
-    // ---------- bindings ----------
 
     public void crearBinding(String cola, String exchange, String routingKey) {
         rabbitAdmin.declareBinding(binding(cola, exchange, routingKey));

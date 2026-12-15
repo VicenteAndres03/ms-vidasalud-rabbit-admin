@@ -8,7 +8,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitAdminConfig {
 
-    /** RabbitAdmin permite crear y eliminar colas, exchanges y bindings en tiempo de ejecución. */
     @Bean
     public RabbitAdmin rabbitAdmin(ConnectionFactory connectionFactory) {
         return new RabbitAdmin(connectionFactory);

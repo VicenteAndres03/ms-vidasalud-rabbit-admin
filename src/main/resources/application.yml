@@ -2,6 +2,12 @@ server:
   port: 8084
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+          audiences: api://${AZURE_API_CLIENT_ID},${AZURE_API_CLIENT_ID}
   application:
     name: ms-vidasalud-rabbit-admin
   rabbitmq:
@@ -11,6 +17,5 @@ spring:
 
 app:
   rabbit:
-    # Exchange al que se mandan los mensajes rechazados de las colas creadas con DLQ
     exchange-dlx: vidasalud.dlx
     sufijo-dlq: .dlq

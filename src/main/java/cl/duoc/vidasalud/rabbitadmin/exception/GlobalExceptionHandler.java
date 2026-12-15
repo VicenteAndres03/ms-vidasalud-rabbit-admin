@@ -33,7 +33,6 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.BAD_REQUEST, detalle);
     }
 
-    /** Validación de parámetros de la URL (ej: DELETE /queues/{nombre}). */
     @ExceptionHandler(HandlerMethodValidationException.class)
     public ResponseEntity<Map<String, Object>> validacionParametros(HandlerMethodValidationException ex) {
         String detalle = ex.getAllValidationResults().stream()
@@ -69,7 +68,6 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.SERVICE_UNAVAILABLE, "RabbitMQ no está disponible");
     }
 
-    /** RabbitMQ rechazó la operación (ej: el exchange del binding no existe). */
     @ExceptionHandler(AmqpException.class)
     public ResponseEntity<Map<String, Object>> rechazadoPorRabbit(AmqpException ex) {
         String causa = NestedExceptionUtils.getMostSpecificCause(ex).getMessage();

@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Pattern;
 
 public class RabbitDtos {
 
-    /** Letras, números, punto, guion y guion bajo; 3 a 100 caracteres; no puede empezar con "amq." (reservado). */
     public static final String NOMBRE_VALIDO = "^(?!amq\\.)[A-Za-z0-9._-]{3,100}$";
     public static final String MENSAJE_NOMBRE =
             "debe tener entre 3 y 100 caracteres (letras, números, '.', '-', '_') y no empezar con 'amq.'";

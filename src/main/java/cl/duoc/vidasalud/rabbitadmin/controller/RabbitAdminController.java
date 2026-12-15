@@ -10,17 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * API REST del administrador de RabbitMQ.
- *
- *   POST   /api/rabbit/queues            crear cola (opcionalmente con DLQ)
- *   GET    /api/rabbit/queues/{nombre}   ver mensajes y consumidores de una cola
- *   DELETE /api/rabbit/queues/{nombre}   eliminar cola
- *   POST   /api/rabbit/exchanges         crear exchange (direct, topic o fanout)
- *   DELETE /api/rabbit/exchanges/{nombre}
- *   POST   /api/rabbit/bindings          unir cola y exchange con una routing key
- *   DELETE /api/rabbit/bindings          eliminar ese binding
- */
 @RestController
 @RequestMapping("/api/rabbit")
 @Validated
